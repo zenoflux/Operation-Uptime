@@ -2,73 +2,73 @@
 
 Operation-Uptime uses OPNsense for routing and firewall management, with a TP-Link TL-SG105E managed switch providing network segmentation.
 
-The network is divided into three logical segments: LAN, Homelab, and Security Lab.
+The network is divided into three segments: LAN, Homelab, and Security Lab.
 
-## Physical Topology
-
-The ISP modem connects directly to the OPNsense firewall, which provides connectivity to the TP-Link managed switch.
-
-The managed switch distributes connectivity across the different network segments.
-
-### Network Equipment
+## Network Infrastructure
 
 | Device | Role |
 | --- | --- |
-| ISP Modem | Provides the internet connection |
-| OPNsense | Router, firewall, and VLAN routing |
+| ISP Modem | Internet connectivity |
+| OPNsense | Routing, firewall, and VLAN management |
 | TP-Link TL-SG105E | Managed switch providing VLAN segmentation |
 | Netgear RAX10 | Wireless access point for LAN devices |
-| Netgear Unmanaged Switch | Expands available ports on the Homelab VLAN |
+| Netgear 8-Port Unmanaged Switch | Additional connectivity for Homelab devices |
 
 ## Network Segmentation
 
-The network is separated into three segments, each serving a different purpose.
+Each network serves a different purpose, allowing devices and services to be organized based on their intended use.
 
-| Network | Address Range | Purpose |
-| --- | --- | --- |
-| LAN | 192.168.1.x | Primary network for everyday devices and Wi-Fi |
-| Homelab | 10.10.20.x | Servers, virtualization, and self-hosted services |
-| Security Lab | 10.20.20.x | Isolated environment for cybersecurity experimentation |
+| Network | VLAN ID | Subnet | Purpose |
+| --- | --- | --- | --- |
+| LAN | Untagged | 192.168.1.0/24 | Primary network and wireless devices |
+| Homelab | 20 | 10.10.20.0/24 | Servers, virtualization, and self-hosted applications |
+| Security Lab | 30 | 10.20.20.0/24 | Cybersecurity experimentation and testing |
 
 ### LAN
 
-The primary network for everyday devices.
+The primary network used by everyday devices.
 
-The Netgear RAX10 operates in access point mode, providing wireless connectivity to devices on the LAN.
+The Netgear RAX10 operates in access point mode, providing wireless connectivity to the LAN.
 
 ### Homelab
 
 A dedicated network for servers, virtual machines, and self-hosted applications.
 
-An unmanaged Netgear switch extends this network, allowing additional homelab devices to connect without requiring additional managed switch ports.
+An unmanaged Netgear switch provides additional Ethernet ports for devices connected to this network.
 
 ### Security Lab
 
-A separate network intended for cybersecurity experimentation and testing.
+A separate network dedicated to cybersecurity experimentation and testing.
 
-This segment provides a dedicated environment for security-related projects without placing those systems directly on the primary LAN.
+This environment is intended for security-focused projects and hands-on learning.
 
-## Switch Port Configuration
+## Switch Configuration
 
-The TP-Link TL-SG105E has five ports configured as follows:
+The TP-Link TL-SG105E is configured to distribute traffic between the three network segments.
 
-| Port | Network | Connected Device |
-| --- | --- | --- |
-| 1 | LAN | OPNsense firewall |
-| 2 | Homelab | Netgear unmanaged switch |
-| 3 | LAN | Netgear RAX10 access point |
-| 4 | Security Lab | Security lab devices |
-| 5 | LAN | Additional LAN devices |
+| Port | Network | Configuration | Connected Device |
+| --- | --- | --- | --- |
+| 1 | LAN / VLAN 20 / VLAN 30 | Uplink / Trunk | OPNsense |
+| 2 | Homelab | VLAN 20 | Netgear Unmanaged Switch |
+| 3 | LAN | Untagged LAN | Netgear RAX10 |
+| 4 | Security Lab | VLAN 30 | Security Lab Devices |
+| 5 | LAN | Untagged LAN | Additional LAN Devices |
 
-## Firewall and Routing
+Port 1 serves as the uplink to OPNsense, carrying traffic for all three network segments.
 
-OPNsense manages routing and firewall policies between the network segments.
+Ports 2 and 4 provide connectivity to their respective VLANs, while ports 3 and 5 remain on the primary LAN.
 
-Specific firewall rules and permitted communication between networks will be documented as the configuration evolves.
+## Routing and Firewall
 
-## Future Documentation
+OPNsense serves as the gateway between the network segments and manages traffic through firewall policies.
 
-- VLAN IDs and interface assignments
-- IP addressing and DHCP configuration
-- Firewall rules and inter-VLAN access
-- Network topology diagram
+Firewall rules determine which networks can communicate with one another and which services are accessible.
+
+Detailed firewall policies will be documented separately as the environment evolves.
+
+## Future Plans
+
+- Document firewall rules and inter-VLAN access.
+- Document DHCP scopes and gateway addresses.
+- Add a network topology diagram.
+- Expand network segmentation as new projects require it.
